@@ -1,0 +1,16 @@
+.status-bar {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  background: var(--border);
+}
+
+.status-bar-segment {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.status-bar-empty {
+  width: 100%;
+  background: var(--border);
+}

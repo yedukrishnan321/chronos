@@ -1,0 +1,93 @@
+.overview-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1100px;
+}
+
+.overview-greeting {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.overview-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* stat cards row */
+.overview-cards {
+  display: flex;
+  gap: 12px;
+}
+
+/* status breakdown box */
+.overview-breakdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.overview-breakdown-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.overview-breakdown-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.overview-breakdown-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.overview-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.overview-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.overview-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* bottom row — table + chart */
+.overview-bottom {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* loading state */
+.overview-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
