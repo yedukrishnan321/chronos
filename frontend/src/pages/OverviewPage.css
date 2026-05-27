@@ -2,7 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 1100px;
+  
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
 }
 
 .overview-greeting {
@@ -57,6 +60,7 @@
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .overview-legend-item {
@@ -65,13 +69,17 @@
   gap: 5px;
   font-size: 11px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .overview-legend-dot {
   width: 8px;
   height: 8px;
+  min-width: 8px;
+  min-height:8px;
   border-radius: 2px;
   flex-shrink: 0;
+  display:inline-block
 }
 
 /* bottom row — table + chart */

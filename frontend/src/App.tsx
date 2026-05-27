@@ -9,6 +9,7 @@ import OverviewPage from "./pages/OverviewPage";
 import TicketsPage from "./pages/TicketsPage";
 import TimesheetPage from "./pages/TimesheetPage";
 import AppLayout from "./components/layout/AppLayout";
+import ProfilePage from "./pages/ProfilePage";
 
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -31,11 +32,20 @@ function Appshell() {
   const [tickets,  setTickets]  = useState<any>([])
   const [syncing, setSyncing] = useState<any>(false)
 
-  const fetchAll = async () => {
+  const fetchUser = async() =>{
+    try{
+      const res =await api.get("/users/me")
+      setUser(res.data)
+    } catch(e) {
+      console.error("fetchUser error", e)
+    }
+  }
+
+  const fetchData = async () => {
      console.log("fetchAll running...") 
     try {
-      const [u,s, p, t, tk] = await Promise.all([
-        api.get("/users/me"),
+      const [s, p, t, tk] = await Promise.all([
+       
         api.get("/overview/stats"),
         api.get("/overview/projects"),
         api.get("/overview/time"),
@@ -44,13 +54,13 @@ function Appshell() {
       ])
       //console.log("user data:", u.data) 
       //console.log(p.data[0])
-      setUser(u.data)
+      
       setStats(s.data)
       setProjects(p.data)
       setTime(t.data)
       setTickets(tk.data)
     } catch (e) {
-      console.log("FetchAll error", e)
+      console.log("FetchData error", e)
     }
   }
 
@@ -59,7 +69,7 @@ function Appshell() {
     setSyncing(true)
     try{
       await api.post("/projects/sync")
-      await fetchAll() 
+      await fetchData() 
     } catch(e) {
       console.error("sync  Error",e)
     } finally{
@@ -68,7 +78,10 @@ function Appshell() {
   }
 
   useEffect(()=>{
-    if(token) fetchAll()
+    if(token) {
+      fetchUser()
+      fetchData()
+    }
   },[token])
 
   return(
@@ -81,6 +94,7 @@ function Appshell() {
         <Route path="/overview" element={<OverviewPage user={user} stats={stats} projects={projects} time={time} />} />
         <Route path="/tickets" element={<TicketsPage tickets={tickets} />} />
         <Route path="/timesheet" element={<TimesheetPage />} />
+        <Route path="/profile" element={<ProfilePage user={user} projects={projects} />} />
         <Route path="/*" element={<Navigate to="/overview" replace />} />
       </Route>
     </Routes>

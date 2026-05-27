@@ -1,4 +1,4 @@
-.wrap {
+.time-chart {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -6,22 +6,21 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  height: 100%;
 }
 
-.header {
+.time-chart-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
 }
 
-.headerLabel {
+.time-chart-label {
   font-size: 13px;
   font-weight: 500;
   color: var(--text);
 }
 
-.totalTime {
+.time-chart-total {
   font-size: 28px;
   font-weight: 700;
   color: var(--text);
@@ -29,15 +28,14 @@
   line-height: 1;
 }
 
-.chart {
+.time-chart-bars {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  height: 120px;
-  flex: 1;
+  height: 100px;
 }
 
-.col {
+.time-chart-col {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -46,45 +44,43 @@
   height: 100%;
 }
 
-.barWrap {
+.time-chart-bar-wrap {
   flex: 1;
   width: 100%;
   display: flex;
   align-items: flex-end;
 }
 
-.bar {
+.time-chart-bar {
   width: 100%;
+  border-radius: 3px 3px 0 0;
   background: #f5c2d6;
-  border-radius: 4px 4px 0 0;
-  min-height: 0;
   transition: height 0.3s ease;
 }
 
-.today { background: var(--accent); }
+.time-chart-bar.today {
+  background: var(--accent);
+}
 
-.dayLabel {
+.time-chart-day-label {
   font-size: 10px;
   color: var(--text-light);
   white-space: nowrap;
 }
 
-.todayLabel {
+.time-chart-day-label.today {
   color: var(--accent);
   font-weight: 600;
 }
 
-.footer {
+.time-chart-footer {
   border-top: 1px solid var(--border);
   padding-top: 10px;
-}
-
-.stat {
   font-size: 11px;
   color: var(--text-muted);
 }
 
-.stat strong {
+.time-chart-footer strong {
   color: var(--text);
   font-weight: 600;
 }

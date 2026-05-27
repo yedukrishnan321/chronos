@@ -28,27 +28,26 @@ export default function Sidebar({ user, projects }: SidebarProps) {
     return (
         <aside className="sidebar">
             <div className="sidebar-logo">
-                <div className="sidebar-logo-icon">N</div>
+                <div className="sidebar-logo-icon">C</div>
                 <span className="sidebar-logo-name">Chronos</span>
             </div>
             <div>
-                <span>search</span>
+                {/* <span>search</span> */}
             </div>
             <nav className="sidebar-nav">
                 {[
-                    { to: "/overview", label: "Overview", icon: "⊞" },
-                    { to: "/tickets", label: "Tickets", icon: "≡" },
-                    { to: "/timesheet", label: "Timesheet", icon: "⊟" },
-                    { to: "/settings", label: "Settings", icon: "✳" },
+                    { to: "/overview", label: "Overview"},
+                    { to: "/tickets", label: "Tickets" },
+                    { to: "/timesheet", label: "Timesheet"},
+                    { to: "/profile", label: "profile"},
                 ].map((item) => (
                     <NavLink key={item.to} to={item.to} className={({ isActive }) => "sidebar-nav-item" + (isActive ? " active" : "")} >
                         <span>{item.label}</span>
-                        {/* <span className="sidebar-nav-icon">{item.icon}</span> */}
                     </NavLink>
                 ))}
             </nav>
             <div className="sidebar-section">
-                <span className="sidebar-section">projects</span>
+                <span className="sidebar-section-label">projects</span>
                 {
                     projects.length === 0 && (
                         <p className="sidebar-empty">No Projects yet - click Refresh</p>

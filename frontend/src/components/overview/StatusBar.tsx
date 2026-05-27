@@ -2,25 +2,26 @@ import "./StatusBar.css"
 
 interface StatusBarProps {
     todo: number
-    inprogress: number
+    inProgress: number
     done: number
     height?: number
 }
 
 
-export default function SatusBar({ todo, inprogress, done, height = 12 }: StatusBarProps) {
-    const total = todo + inprogress + done;
+export default function StatusBar({ todo, inProgress, done, height = 12 }: StatusBarProps) {
+    const total = todo + inProgress + done;
 
     if (total === 0) {
         return (
             <div className="status-bar-empty"
-                style={{ height, borderRadius: height / 2 }} />
+                style={{ height, borderRadius: height / 2 }} 
+            />
         )
     }
 
 
     const todoPct = (todo / total) * 100;
-    const inProgressPct = (inprogress / total) * 100;
+    const inProgressPct = (inProgress / total) * 100;
     const donePct = (done / total) * 100;
 
     return (
@@ -33,7 +34,7 @@ export default function SatusBar({ todo, inprogress, done, height = 12 }: Status
             {inProgressPct > 0 && (
                 <div className="status-bar-segment"
                     style={{ width: `${inProgressPct}%`, background: "var(--inprogress)" }}
-                    title={`In Progress: ${inprogress}`} />
+                    title={`In Progress: ${inProgress}`} />
             )}
             {donePct > 0 && (
                 <div

@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { ProjectsModule } from './projects/projects.module';
 import { TicketsModule } from './tickets/tickets.module';
 import { OverviewModule } from './overview/overview.module';
+import { TimesheetModule } from './timesheet/timesheet.module';
 
 
 @Module({
@@ -21,6 +22,7 @@ import { OverviewModule } from './overview/overview.module';
     ProjectsModule,
     TicketsModule,
     OverviewModule,
+    TimesheetModule,
   ],
   controllers: [AppController],
   providers: [AppService],

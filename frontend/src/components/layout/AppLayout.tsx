@@ -17,7 +17,8 @@ export default function AppLayout({ user, projects, onSync, syncing }: AppLayout
     const titles: Record<string, string> = {
         "/overview": "Overview",
         "/tickets": "Tickets",
-        "/timesheet": "Timesheet"
+        "/timesheet": "Timesheet",
+        "/profile" : "profile"
     }
 
     const title = titles[location.pathname] ?? "Overview"

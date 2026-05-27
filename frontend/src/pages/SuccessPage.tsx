@@ -4,18 +4,18 @@ import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import "./SuccessPage.css"
 
-export default function SuccessPage(){
+export default function SuccessPage() {
 
     const [status, setStatus] = useState("connecting to jira...");
 
     const { setToken } = useAuth();
     const navigate = useNavigate()
 
-    useEffect(()=>{
+    useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const t = params.get("token");
 
-        //console.log(t);
+        console.log(t);
         if (!t) {
             navigate("/login")
             return;
@@ -25,24 +25,22 @@ export default function SuccessPage(){
 
 
         api.post("/projects/sync")
-        .then((res)=>{
-            //console.log("sync data : " , res.data)
-            setStatus("done .... Redirecting...")
-            navigate("/overview")
-        })
-        .catch((err)=>{
-            console.log(err)
-            setStatus("sync failed")
-            navigate("/login")
-        })
-    },[])
+            .then((res) => {
+                //console.log("sync data : " , res.data)
+                setStatus("done .... Redirecting...")
+                navigate("/overview")
+            })
+            .catch((err) => {
+                console.log(err)
+                setStatus("sync failed")
+                navigate("/login")
+            })
+    }, [])
 
-    return(
+    return (
         <div className="success-wrapper">
-            <div className="success-spinner">
-                <h2>success page </h2>
-                <p className="success-text">{status}</p>
-            </div>
+            <p className="success-text">{status}</p>
+            <div className="success-spinner"></div>
         </div>
     )
 }

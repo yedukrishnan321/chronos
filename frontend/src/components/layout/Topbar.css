@@ -28,18 +28,24 @@
   color: var(--text-light);
 }
 
-.topbar-btn {
+.topbar-refresh {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 6px;
   font-size: 12px;
   color: var(--text-muted);
-  transition: background 0.12s;
+  cursor: pointer;
+  user-select: none;          /* stops text from being selected on click */
+  transition: color 0.12s;
 }
 
-.topbar-btn:hover:not(:disabled) { background: var(--bg); }
-.topbar-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.topbar-refresh:hover {
+  color: var(--text);
+}
+
+/* disabled state while syncing */
+.topbar-refresh--syncing {
+  color: var(--text-light);
+  cursor: not-allowed;
+  pointer-events: none;
+}

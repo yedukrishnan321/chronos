@@ -20,14 +20,12 @@ export default function Topbar({ title, lastSyncedAt, onSync, syncing }: TopbarP
         <header className="topbar">
             <span className="topbar-title">{title}</span>
             <div className="topbar-right">
+                 <span className={`topbar-refresh ${syncing ? "topbar-refresh--syncing" : ""}`} onClick={!syncing ? onSync : undefined} title="Refresh data">↻</span>
                 {
                     lastSyncedAt && (
                         <span className="topbar-synced">synced {timeAgo(lastSyncedAt)}</span>
                     )
                 }
-                <button className="topbar-btn" onClick={onSync} disabled={syncing} >
-                    {syncing ? "Syncing..." : "Refresh"}
-                </button>
             </div>
         </header>
     )
