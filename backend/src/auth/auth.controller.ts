@@ -12,11 +12,11 @@ export class AuthController {
     @Get('jira')
     @ApiOperation({
         summary: 'Start Jira OAuth login',
-        description:'Opens in browser only — redirects to Atlassian login page. Cannot be tested in Swagger.'
+        description: 'Opens in browser only — redirects to Atlassian login page. Cannot be tested in Swagger.'
     })
     @ApiResponse({
-        status:302,
-        description:'Redirect to Atlassian OAuth page'
+        status: 302,
+        description: 'Redirect to Atlassian OAuth page'
     })
     loginWithJira(@Res() res: Response) {
         const url = this.authService.getJiraAuthUrl();
@@ -25,37 +25,49 @@ export class AuthController {
 
     @Get('jira/callback')
     @ApiOperation({
-        summary:'Jira OAuth callback',
-        description:'Atlassian calls this automatically after login. ' +
-        'Sets refresh token cookie and redirects frontend with JWT in URL.'
+        summary: 'Jira OAuth callback',
+        description: 'Atlassian calls this automatically after login. ' +
+            'Sets refresh token cookie and redirects frontend with JWT in URL.'
     })
     @ApiQuery({
-        name:'code',required:true,
-        description:'Authorization code sent by Atlassian — do not call this manually'
+        name: 'code', required: true,
+        description: 'Authorization code sent by Atlassian — do not call this manually'
     })
     @ApiResponse({
-        status:302,
-        description:'Redirect to http://localhost:5173/auth/success?token=<JWT>'
+        status: 302,
+        description: 'Redirect to http://localhost:5173/auth/success?token=<JWT>'
     })
     @ApiResponse({
-        status:500,
-        description:'Atlassian token exchange failed'
+        status: 500,
+        description: 'Atlassian token exchange failed'
     })
-    async jiraCallback(@Query('code') code: string, @Res() res: Response) {
-        const data = await this.authService.handleCallback(code);
-        //console.log(data)
-        res.cookie('jira_refresh_token',
-            data.refreshToken,
-            {
-                httpOnly: true,
-                secure: false,
-                sameSite: 'lax',
-                maxAge: 90 * 24 * 60 * 60 * 1000,
-            }
-        );
-        //console.log("refresh token:",data.refreshToken );
-        return res.redirect(`http://localhost:5173/auth/success?token=${data.appJwt}`)
-        
+    async jiraCallback(@Query('code') code: string, @Query('error') error: string, @Res() res: Response) {
+
+        if (error === 'access_denied') {
+            return res.redirect('http://localhost:5173/login')
+        }
+        if (!code) {
+            return res.redirect('http://localhost:5173/login');
+        }
+        try {
+            const data = await this.authService.handleCallback(code);
+            //console.log(data)
+            res.cookie('jira_refresh_token',
+                data.refreshToken,
+                {
+                    httpOnly: true,
+                    secure: false,
+                    sameSite: 'lax',
+                    maxAge: 90 * 24 * 60 * 60 * 1000,
+                }
+            );
+            //console.log("refresh token:",data.refreshToken );
+            return res.redirect(`http://localhost:5173/auth/success?token=${data.appJwt}`)
+        } catch(err) {
+            console.log("Oauth callback failed: ", err);
+            return res.redirect("http://localhost:5173/login")
+        }
+
     }
 
 

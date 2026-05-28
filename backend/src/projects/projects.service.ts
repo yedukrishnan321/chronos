@@ -105,7 +105,8 @@ export class ProjectsService {
             { headers: { Authorization: `Bearer ${accessToken}` } },
         );
 
-        //console.log(res.data.worklogs)
+       
+        
         // for(const log of res.data.worklogs) {
         //     await this.db.query(
         //         `INSERT INTO worklogs (user_id, project_id, ticket_id, jira_worklog_id,time_spent_second, updated_at)
@@ -161,7 +162,7 @@ export class ProjectsService {
                 DO UPDATE SET
                 time_spent_second = EXCLUDED.time_spent_second,
                 updated_at = EXCLUDED.updated_at`,
-                [userId,projectId,ticketId,workDate,log.id,log.timeSpentSeconds,new Date(log.started)]
+                [userId,projectId,ticketId,workDate,log.id,log.timeSpentSeconds,new Date(log.updated)]
             )
         }
     }

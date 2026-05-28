@@ -18,6 +18,7 @@ interface TimeChartProps{
 
 
 export default function TimeChart({data}: TimeChartProps){
+    console.log(data.perDay)
     const maxSeconds = Math.max(...data.perDay.map(d=>d.seconds),1)
     return (
         <div className="time-chart">

@@ -88,7 +88,7 @@ export class OverviewService {
             const datestr = d.toISOString().split('T')[0];
 
             const res = await this.db.query(
-                `SELECT COALESCE(SUM(time_spent_second),0) AS "seconds" FROM worklogs WHERE user_id = $1 And DATE(updated_at) = $2`,
+                `SELECT COALESCE(SUM(time_spent_second),0) AS "seconds" FROM worklogs WHERE user_id = $1 And DATE(work_date) = $2`,
                 [userId, datestr]
             );
 
