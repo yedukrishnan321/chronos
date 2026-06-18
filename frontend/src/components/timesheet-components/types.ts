@@ -45,15 +45,8 @@ export const RANGE_OPTIONS = [
   { label: "Last 30 days", value: "30" },
 ]
 
-// helper: seconds → "3h" or "1h 30m" or "."
-// export function fmtSec(s: number): string {
-//   if (!s || s === 0) return "."
-//   const h = Math.floor(s / 3600)
-//   const m = Math.floor((s % 3600) / 60)
-//   return m > 0 ? `${h}h ${m}m` : `${h}h`
-// }
 
-// helper: "2026-05-22" → { num, name, isToday }
+//"2026-05-22" → { num, name, isToday }
 export function dayInfo(dateStr: string) {
   const d     = new Date(dateStr + "T00:00:00")
   const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
@@ -65,9 +58,19 @@ export function dayInfo(dateStr: string) {
   }
 }
 
-// helper: status → color
+// status → color
 export function statusColor(status: string): string {
   if (status === "IN_PROGRESS") return "var(--inprogress)"
   if (status === "DONE")        return "var(--done)"
   return "var(--todo)"
 }
+
+
+export function fmtSec(s: number): string {
+        if (!s || s === 0) return ".";
+
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+
+        return m > 0 ? `${h}h ${m}m` : `${h}h`;
+    }

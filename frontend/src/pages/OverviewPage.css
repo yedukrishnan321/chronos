@@ -2,13 +2,11 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  
   width: 100%;
-  padding: 24px;
   box-sizing: border-box;
 }
 
-.overview-greeting {
+.overview-greeting h2 {
   font-size: 26px;
   font-weight: 700;
   color: var(--text);
@@ -76,10 +74,10 @@
   width: 8px;
   height: 8px;
   min-width: 8px;
-  min-height:8px;
+  min-height: 8px;
   border-radius: 2px;
   flex-shrink: 0;
-  display:inline-block
+  display: inline-block;
 }
 
 /* bottom row — table + chart */
@@ -98,4 +96,73 @@
   min-height: 300px;
   color: var(--text-muted);
   font-size: 14px;
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+
+/* Laptop / Small desktop — shrink chart column */
+@media (max-width: 1024px) {
+  .overview-bottom {
+    grid-template-columns: 1fr 280px;
+  }
+}
+
+/* Tablet — stack bottom section, make cards wrap */
+@media (max-width: 768px) {
+  .overview-greeting h2 {
+    font-size: 22px;
+  }
+
+  .overview-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-cards {
+    gap: 8px;
+  }
+}
+
+/* Large phones */
+@media (max-width: 640px) {
+  .overview-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+/* Small phones — 2 + 1 card layout */
+@media (max-width: 480px) {
+  .overview-greeting h2 {
+    font-size: 20px;
+  }
+
+  .overview-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .overview-cards > *:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .overview-breakdown {
+    padding: 14px 16px;
+  }
+}
+
+/* iPhone SE and smaller */
+@media (max-width: 375px) {
+  .overview-greeting h2 {
+    font-size: 18px;
+  }
+
+  .overview-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-cards > *:last-child {
+    grid-column: auto;
+  }
 }

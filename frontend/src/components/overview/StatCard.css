@@ -28,3 +28,28 @@
   font-size: 11px;
   color: var(--text-light);
 }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 14px 16px;
+  }
+
+  .stat-card-count {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 12px 14px;
+  }
+
+  .stat-card-count {
+    font-size: 24px;
+  }
+
+  .stat-card-label {
+    font-size: 10px;
+  }
+}

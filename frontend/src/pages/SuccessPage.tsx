@@ -25,7 +25,7 @@ export default function SuccessPage() {
 
 
         api.post("/projects/sync")
-            .then((res) => {
+            .then(()=>{
                 //console.log("sync data : " , res.data)
                 setStatus("done .... Redirecting...")
                 navigate("/overview")

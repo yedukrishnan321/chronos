@@ -1,212 +1,258 @@
-/* ProfilePage.css */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .profile-page {
   min-height: 100vh;
-  background-color: #f5f7fb;
-  padding: 40px;
+  padding: 32px 24px;
 }
 
 .profile-container {
-  max-width: 900px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
-/* =========================
-   PROFILE CARD
-========================= */
-
+/* PROFILE CARD */
 .profile-card {
-  background-color: white;
-  border-radius: 18px;
-  padding: 32px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
 }
 
-/* =========================
-   HEADER
-========================= */
-
+/* HEADER */
 .profile-header {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
 }
 
 .profile-avatar {
-  width: 90px;
-  height: 90px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    #2563eb,
-    #3b82f6
-  );
+  background: var(--accent);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34px;
+  font-size: 28px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .profile-user-info {
   flex: 1;
+  min-width: 0;
 }
 
 .profile-user-info h2 {
-  font-size: 30px;
-  color: #111827;
-  margin-bottom: 6px;
+  font-size: 24px;
+  color: var(--text);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .profile-user-info p {
-  color: #6b7280;
-  font-size: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* =========================
-   LOGOUT BUTTON
-========================= */
-
+/* LOGOUT */
 .logout-btn {
   border: none;
-  background-color: #ef4444;
+  background: #ef4444;
   color: white;
-  padding: 12px 18px;
-  border-radius: 10px;
-  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.logout-btn:hover {
-  background-color: #dc2626;
-}
+.logout-btn:hover { background: #dc2626; }
 
-/* =========================
-   DETAILS
-========================= */
-
+/* DETAILS */
 .profile-details {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .detail-row {
   display: flex;
   justify-content: space-between;
-  padding: 18px 0;
-  border-bottom: 1px solid #e5e7eb;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
 }
 
+.detail-row:last-child { border-bottom: none; }
+
 .detail-label {
-  color: #6b7280;
-  font-size: 15px;
+  color: var(--text-muted);
+  font-size: 13px;
+  flex-shrink: 0;
 }
 
 .detail-value {
-  color: #111827;
-  font-size: 15px;
+  color: var(--text);
+  font-size: 13px;
   font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
-/* =========================
-   PROJECTS CARD
-========================= */
-
+/* PROJECTS CARD */
 .projects-card {
-  background-color: white;
-  border-radius: 18px;
-  padding: 28px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
 }
 
 .projects-header {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .projects-header h3 {
-  font-size: 22px;
-  color: #111827;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
 }
-
-/* =========================
-   PROJECT LIST
-========================= */
 
 .projects-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .project-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border-radius: 12px;
-  background-color: #f9fafb;
-  transition: 0.2s;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  transition: background 0.15s;
 }
 
-.project-item:hover {
-  background-color: #f3f4f6;
-}
+.project-item:hover { background: var(--border); }
 
 .project-key {
-  min-width: 55px;
-  height: 30px;
-  border-radius: 8px;
-  background-color: #e5e7eb;
-  color: #374151;
+  min-width: 48px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
+  flex-shrink: 0;
+  padding: 0 6px;
 }
 
 .project-name {
-  color: #111827;
-  font-size: 15px;
+  color: var(--text);
+  font-size: 13px;
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .empty-projects {
-  color: #9ca3af;
-  font-size: 14px;
+  color: var(--text-light);
+  font-size: 13px;
 }
 
-/* =========================
+/* ═══════════════════════════════════
    RESPONSIVE
-========================= */
-
+═══════════════════════════════════ */
 @media (max-width: 768px) {
   .profile-page {
-    padding: 20px;
+    padding: 20px 16px;
   }
 
   .profile-header {
+    gap: 14px;
+  }
+
+  .profile-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+
+  .profile-user-info h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-header {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
   }
 
   .logout-btn {
     width: 100%;
+    text-align: center;
   }
 
   .detail-row {
     flex-direction: column;
-    gap: 6px;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .detail-value {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-page {
+    padding: 16px 12px;
+  }
+
+  .profile-card {
+    padding: 20px 16px;
+  }
+
+  .projects-card {
+    padding: 18px 16px;
+  }
+
+  .profile-user-info h2 {
+    font-size: 18px;
+  }
+
+  .profile-user-info p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 375px) {
+  .profile-avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .profile-user-info h2 {
+    font-size: 16px;
   }
 }

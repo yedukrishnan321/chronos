@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import axios from 'axios';
 import { DatabaseService } from 'src/database/database.service';
@@ -8,17 +9,18 @@ export class AuthService {
     constructor(
         private readonly db: DatabaseService,
         private jwt: JwtService,
+        private configService: ConfigService
     ) { }
 
     getJiraAuthUrl() {
         return (
             `https://auth.atlassian.com/authorize?` +
             `audience=api.atlassian.com&` +
-            `client_id=${process.env.JIRA_CLIENT_ID}&` +
+            `client_id=${this.configService.get<string>('jira.clientId')}&` +
             `scope=read:me read:jira-user read:jira-work offline_access&` +
-            `redirect_uri=${process.env.JIRA_REDIRECT_URI}&` +
+            `redirect_uri=${this.configService.get<string>('jira.redirectUri')}&` +
             `response_type=code&prompt=consent`
-        )
+        );
     }
 
 
@@ -29,10 +31,10 @@ export class AuthService {
             'https://auth.atlassian.com/oauth/token',
             {
                 grant_type: 'authorization_code',
-                client_id: process.env.JIRA_CLIENT_ID,
-                client_secret: process.env.JIRA_CLIENT_SECRET,
+                client_id: this.configService.get('jira.clientId'),
+                client_secret: this.configService.get<string>('jira.clientSecret'),
                 code,
-                redirect_uri: process.env.JIRA_REDIRECT_URI,
+                redirect_uri: this.configService.get<string>('jira.redirectUri'),
             },
         );
 
@@ -52,17 +54,6 @@ export class AuthService {
         //console.log("cloude id:", cloudId)
 
 
-        // const userinfo = await axios.get(
-        //     'https://api.atlassian.com/me',
-        //     {
-        //         headers: { Authorization: `Bearer ${accessToken}`, },
-        //     }
-        // )
-        // const ress = userinfo.data;
-        // //console.log("user information : ",ress)
-
-
-
         // get user :=>
 
         const user = await axios.get(
@@ -71,12 +62,12 @@ export class AuthService {
                 headers: { Authorization: `Bearer ${accessToken}` },
             },
         )
-        
+
 
         const email = user.data.emailAddress;
         //console.log("ME User : ", user)
         //console.log("email:", email)
-        const name  = user.data.displayName;
+        const name = user.data.displayName;
 
 
 
@@ -94,7 +85,7 @@ export class AuthService {
                 jira_connected = true,
                 jira_cloud_id = EXCLUDED.jira_cloud_id,
                 last_synced_at = NOW()
-                RETURNING *`, [email,name,cloudId]
+                RETURNING *`, [email, name, cloudId]
         )
 
         const dbUser = savedUser.rows[0];

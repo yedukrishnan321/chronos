@@ -24,6 +24,15 @@
   /* sidebar */
   --sidebar-w:    220px;
   --topbar-h:     52px;
+
+  /* ── Breakpoints (reference only — use in media queries below) ──
+     xs:  375px  iPhone SE
+     sm:  480px  small phones
+     md:  640px  large phones / small tablets
+     lg:  768px  tablets
+     xl:  1024px small laptops
+     2xl: 1280px desktop
+  */
 }
 
 body {
@@ -39,3 +48,19 @@ body {
 
 button { cursor: pointer; font-family: var(--font); }
 a { text-decoration: none; color: inherit; }
+
+
+
+[data-theme="dark"] {
+  --bg:           #0f0f0f;
+  --surface:      #1a1a1a;
+  --border:       #2a2a2a;
+  --text:         #b3aeae;
+  --text-muted:   #a0a0a0;
+  --text-light:   #666666;
+  --accent:       #e8356d;
+  --accent-light: #2d1019;
+  --todo:         #555555;
+  --inprogress:   #d97706;
+  --done:         #059669;
+}

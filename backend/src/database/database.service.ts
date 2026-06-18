@@ -1,16 +1,17 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Pool } from 'pg';
 
 @Injectable()
 export class DatabaseService {
     private pool:Pool;
-    constructor(){
+    constructor(private configService: ConfigService){
         this.pool = new Pool({
-            user: process.env.DB_USER,
-            host: process.env.DB_HOST,
-            database: process.env.DB_NAME,
-            password: process.env.DB_PASSWORD,
-            port: Number(process.env.DB_PORT),
+            user: this.configService.get<string>('database.user'),
+            host: this.configService.get<string>('database.host'),
+            database: this.configService.get<string>('database.name'),
+            password: this.configService.get<string>('database.password'),
+            port: this.configService.get<number>('database.port')
         })
     }
 

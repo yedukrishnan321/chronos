@@ -10,6 +10,7 @@ import TicketsPage from "./pages/TicketsPage";
 import TimesheetPage from "./pages/TimesheetPage";
 import AppLayout from "./components/layout/AppLayout";
 import ProfilePage from "./pages/ProfilePage";
+import { ThemeProvider } from "./context/ThemeContext";
 
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -42,7 +43,7 @@ function Appshell() {
   }
 
   const fetchData = async () => {
-     console.log("fetchAll running...") 
+    //  console.log("fetchAll running...") 
     try {
       const [s, p, t, tk] = await Promise.all([
        
@@ -108,13 +109,15 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/auth/success" element={<SuccessPage />} />
           <Route path="/*" element={<Appshell />} />
         </Routes>
       </BrowserRouter>
+      </ThemeProvider>
     </AuthProvider>
 
   )

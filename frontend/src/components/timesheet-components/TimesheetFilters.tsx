@@ -1,20 +1,6 @@
 
 import "./timesheetComponent.css"
-
-const RANGE_OPTIONS = [
-    {
-        label: "Last 7 days",
-        value: "7"
-    },
-    {
-        label: "Last 14 days",
-        value: "14"
-    },
-    {
-        label: "Last 30 days",
-        value: "30"
-    }
-]
+import { RANGE_OPTIONS } from "./types"
 
 interface TimesheetFiltersProps {
     range: string

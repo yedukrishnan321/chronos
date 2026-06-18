@@ -1,413 +1,199 @@
+/* PAGE*/
+
 .timesheet-page {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 
-/* ── header ── */
+   /* HEADER */
+
+
 .timesheet-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .timesheet-title-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .timesheet-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-    margin: 0;
-    letter-spacing: -0.3px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
 }
 
 .timesheet-date-range {
-    font-size: 12px;
-    color: var(--text-muted);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 3px 10px;
-    border-radius: 6px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 12px;
 }
 
-/* ── stat cards ── */
+/*STATS */
+
 .timesheet-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
 }
 
-.ts-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
+/* FILTERS*/
 
-.ts-card-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-}
-
-.ts-card-value {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1;
-    letter-spacing: -0.5px;
-}
-
-.ts-card-sub {
-    font-size: 11px;
-    color: var(--text-light);
-    margin-top: 2px;
-}
-
-/* ── filter bar ── */
 .timesheet-filters {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .ts-filter {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 6px;
-    font-size: 12px;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: background 0.12s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  transition: background 0.12s;
 }
 
 .ts-filter:hover {
-    background: var(--bg);
-}
-
-.ts-filter-label {
-    font-size: 11px;
-    color: var(--text-light);
-}
-
-.ts-filter-value {
-    font-weight: 600;
-    color: var(--text);
+  background: var(--bg);
 }
 
 .ts-filter select {
-    border: none;
-    background: transparent;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-    cursor: pointer;
-    outline: none;
-    font-family: var(--font);
-}
-
-/* ── table wrapper ── */
-.timesheet-table-wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    overflow-x: auto;
-    /* horizontal scroll for many columns */
-}
-
-.timesheet-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 700px;
-}
-
-/* ── table header — date columns ── */
-.timesheet-table thead tr {
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-}
-
-.th-ticket {
-    padding: 10px 16px;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--text-light);
-    text-align: left;
-    text-transform: uppercase;
-    min-width: 280px;
-    position: sticky;
-    left: 0;
-    background: var(--bg);
-    z-index: 2;
-}
-
-.th-day {
-    padding: 8px 6px;
-    font-size: 10px;
-    font-weight: 500;
-    color: var(--text-muted);
-    text-align: center;
-    min-width: 52px;
-    border-left: 1px solid var(--border);
-}
-
-.th-day.today {
-    color: var(--accent);
-    font-weight: 700;
-}
-
-.th-day-name {
-    display: block;
-    font-size: 9px;
-    color: var(--text-light);
-    font-weight: 400;
-    margin-bottom: 1px;
-}
-
-/* ── project group row ── */
-.tr-project {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-}
-
-.tr-project:hover {
-    background: #efefef;
-}
-
-.td-project-name {
-    padding: 8px 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: sticky;
-    left: 0;
-    background: var(--bg);
-}
-
-.td-project-name:hover {
-    background: #efefef;
-}
-
-.project-collapse-icon {
-    font-size: 10px;
-    color: var(--text-light);
-    transition: transform 0.15s;
-}
-
-.project-collapse-icon.collapsed {
-    transform: rotate(-90deg);
-}
-
-.project-key-badge {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--text-muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 1px 6px;
-    border-radius: 3px;
-}
-
-.project-name-text {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-}
-
-.td-project-day {
-    border-left: 1px solid var(--border);
-    text-align: center;
-}
-
-/* ── ticket rows ── */
-.tr-ticket {
-    border-bottom: 1px solid var(--border);
-    transition: background 0.1s;
-}
-
-.tr-ticket:hover {
-    background: var(--bg);
-}
-
-.td-ticket-info {
-    padding: 8px 16px 8px 32px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: sticky;
-    left: 0;
-    background: var(--surface);
-    min-width: 280px;
-}
-
-.tr-ticket:hover .td-ticket-info {
-    background: var(--bg);
-}
-
-.ticket-key-badge {
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--text-muted);
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.ticket-status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.ticket-title-text {
-    font-size: 12px;
-    color: var(--text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 200px;
-}
-
-/* ── time cells ── */
-.td-time {
-    padding: 8px 4px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--text);
-    border-left: 1px solid var(--border);
-    white-space: nowrap;
-}
-
-.td-time.has-time {
-    color: var(--text);
-    font-weight: 500;
-}
-
-.td-time.no-time {
-    color: var(--text-light);
-}
-
-.td-time.today-col {
-    background: #fff8f9;
-}
-
-/* ── daily total row ── */
-.tr-total {
-    background: var(--text);
-    color: #fff;
-    border-top: 2px solid var(--text);
-}
-
-.td-total-label {
-    padding: 10px 16px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #fff;
-    position: sticky;
-    left: 0;
-    background: var(--text);
-}
-
-.td-total-time {
-    padding: 10px 4px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: #fff;
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.td-total-time.no-time {
-    color: rgba(255, 255, 255, 0.3);
-}
-
-/* ── empty state ── */
-.timesheet-empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 60px;
-    color: var(--text-muted);
-    gap: 8px;
-}
-
-.timesheet-loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-    color: var(--text-muted);
-    font-size: 14px;
-}
-
-/* total column header */
-.th-total {
-  padding: 8px 10px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  text-align: center;
-  min-width: 60px;
-  border-left: 2px solid var(--border);  /* slightly thicker — separates from day columns */
-  background: var(--bg);
-  text-transform: uppercase;
-  position: sticky;
-  right: 0;                              /* sticks to right edge on scroll */
-  z-index: 2;
-}
-
-/* ticket total cell */
-.td-ticket-total {
-  padding: 8px 10px;
-  text-align: center;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
   font-size: 12px;
   font-weight: 600;
-  color: var(--text);
-  border-left: 2px solid var(--border);
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+/*TABLE WRAPPER*/
+
+.timesheet-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   background: var(--surface);
-  position: sticky;
-  right: 0;                              /* sticks to right edge on scroll */
+  -webkit-overflow-scrolling: touch;
+}
+
+.ant-table-wrapper {
+  width: 100%;
+}
+
+.ant-table {
+  min-width: 900px;
+}
+
+.ant-table-cell {
   white-space: nowrap;
 }
 
-.tr-ticket:hover .td-ticket-total {
-  background: var(--bg);
+/*PROJECT ROW */
+
+.project-row {
+  background: #fafafa;
+  font-weight: 600;
 }
 
-/* grand total cell in bottom row */
-.td-grand-total {
-  padding: 10px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: #fff;
-  border-left: 2px solid rgba(255,255,255,0.2);
-  position: sticky;
-  right: 0;
-  background: var(--text);
+/*TICKET CELL */
+
+.ticket-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ticket-title {
+  display: inline-block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*EMPTY / LOADING*/
+
+.timesheet-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 60px;
+  color: var(--text-muted);
+}
+
+.timesheet-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/*TABLE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .timesheet-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ant-table {
+    font-size: 12px;
+  }
+
+  .ant-table-cell {
+    padding: 8px !important;
+  }
+
+  .ant-table-cell-fix-left,
+  .ant-table-cell-fix-right {
+    background: #fff;
+  }
+
+  .ticket-title {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .timesheet-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .ant-table {
+    font-size: 11px;
+  }
+
+  .ant-table-cell {
+    padding: 6px !important;
+  }
+
+  .ticket-title {
+    max-width: 120px;
+  }
 }

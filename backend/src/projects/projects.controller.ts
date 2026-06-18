@@ -1,6 +1,5 @@
 import { Controller, Get, Post, Req, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { ProjectsService } from './projects.service';
-import { JwtService } from '@nestjs/jwt';
 import { JwtGuard } from 'src/auth/jwt.guard';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
