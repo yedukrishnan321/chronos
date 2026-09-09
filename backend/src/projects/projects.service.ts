@@ -128,10 +128,15 @@ export class ProjectsService {
             { headers: { Authorization: `Bearer ${accessToken}` } },
         );
 
+        // Delete existing worklogs for this ticket before re-inserting so that
+        // edits which change the start date in Jira don't leave stale rows behind.
+        await this.db.query(`DELETE FROM worklogs WHERE ticket_id = $1`, [ticketId]);
 
         for (const log of res.data.worklogs) {
-
-            const workDate = new Date(log.started).toISOString().split("T")[0];
+            // Split the raw Jira timestamp string directly to preserve the local
+            // date Jira recorded. Using new Date().toISOString() converts to UTC
+            // which shifts the date for timezones behind UTC (e.g. IST early AM).
+            const workDate = log.started.split("T")[0];
 
             await this.db.query(
                 `INSERT INTO worklogs (user_id,project_id,ticket_id,work_date,jira_worklog_id,time_spent_second,updated_at)
@@ -148,10 +153,13 @@ export class ProjectsService {
 
     mapStatus(name: string): string {
         const s = name.toLowerCase();
-        if (s.includes('progress')) {
-            return 'IN_PROGRESS';
-        }
         if (s.includes('review')) {
+            return 'IN_REVIEW';
+        }
+        if (s.includes('qa') || s.includes('test')) {
+            return 'QA';
+        }
+        if (s.includes('progress')) {
             return 'IN_PROGRESS';
         }
         if (s.includes('block')) {

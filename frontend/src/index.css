@@ -19,6 +19,8 @@
   /* status colours */
   --todo:         #9ca3af;
   --inprogress:   #f59e0b;
+  --inreview:     #8b5cf6;
+  --qa:           #0ea5e9;
   --done:         #10b981;
 
   /* sidebar */
@@ -62,5 +64,7 @@ a { text-decoration: none; color: inherit; }
   --accent-light: #2d1019;
   --todo:         #555555;
   --inprogress:   #d97706;
+  --inreview:     #7c3aed;
+  --qa:           #0284c7;
   --done:         #059669;
 }

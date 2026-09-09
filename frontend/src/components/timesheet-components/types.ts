@@ -61,6 +61,8 @@ export function dayInfo(dateStr: string) {
 // status → color
 export function statusColor(status: string): string {
   if (status === "IN_PROGRESS") return "var(--inprogress)"
+  if (status === "IN_REVIEW")   return "var(--inreview)"
+  if (status === "QA")          return "var(--qa)"
   if (status === "DONE")        return "var(--done)"
   return "var(--todo)"
 }

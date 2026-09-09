@@ -17,6 +17,23 @@
   border-radius: 10px;
 }
 
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filterSearch { width: 240px; }
+.filterSelect { width: 160px; }
+
+@media (max-width: 640px) {
+  .filterSearch,
+  .filterSelect {
+    width: 100%;
+  }
+}
+
 .tableWrap {
   background: var(--surface);
   border: 1px solid var(--border);

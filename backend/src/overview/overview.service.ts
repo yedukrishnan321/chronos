@@ -8,9 +8,11 @@ export class OverviewService {
 
     async getStats(userId: string) {
         const res = await this.db.query(
-            `SELECT 
+            `SELECT
             COUNT(*) FILTER(WHERE status = 'TODO') AS "TODO",
             COUNT(*) FILTER(WHERE status = 'IN_PROGRESS') AS "IN_PROGRESS",
+            COUNT(*) FILTER(WHERE status = 'IN_REVIEW') AS "IN_REVIEW",
+            COUNT(*) FILTER(WHERE status = 'QA') AS "QA",
             COUNT(*) FILTER(WHERE status = 'DONE') AS "DONE",
             COUNT(DISTINCT project_id) AS "ProjectCount"
             FROM tickets WHERE user_id = $1`, [userId]
@@ -19,14 +21,18 @@ export class OverviewService {
         const resultRow = res.rows[0];
         const todo = parseInt(resultRow.TODO);
         const inProgress = parseInt(resultRow.IN_PROGRESS);
+        const inReview = parseInt(resultRow.IN_REVIEW);
+        const qa = parseInt(resultRow.QA);
         const done = parseInt(resultRow.DONE);
 
 
         return {
             todo,
             inProgress,
+            inReview,
+            qa,
             done,
-            totalOpen: todo + inProgress,
+            totalOpen: todo + inProgress + inReview + qa,
             ProjectCount: resultRow.ProjectCount
         };
     }
@@ -41,9 +47,11 @@ export class OverviewService {
 
         for (const p of projects.rows) {
             const dist = await this.db.query(
-                `SELECT 
+                `SELECT
                 COUNT(*) FILTER(WHERE status = 'TODO') AS "TODO",
                 COUNT(*) FILTER(WHERE status = 'IN_PROGRESS') AS "IN_PROGRESS",
+                COUNT(*) FILTER(WHERE status = 'IN_REVIEW') AS "IN_REVIEW",
+                COUNT(*) FILTER(WHERE status = 'QA') AS "QA",
                 COUNT(*) FILTER(WHERE status = 'DONE') AS "DONE",
                 COUNT(*) AS "total"
                 FROM tickets WHERE user_id = $1 AND project_id = $2`, [userId,p.id]
@@ -63,6 +71,8 @@ export class OverviewService {
                 distribution: {
                     todo : parseInt(distribution.TODO),
                     inProgress : parseInt(distribution.IN_PROGRESS),
+                    inReview : parseInt(distribution.IN_REVIEW),
+                    qa : parseInt(distribution.QA),
                     done : parseInt(distribution.DONE),
                 },
                 ticketCount: parseInt(distribution.total),

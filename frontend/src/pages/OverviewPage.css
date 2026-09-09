@@ -6,6 +6,13 @@
   box-sizing: border-box;
 }
 
+.overview-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .overview-greeting h2 {
   font-size: 26px;
   font-weight: 700;
@@ -19,6 +26,7 @@
   color: var(--text-muted);
   margin-top: 4px;
 }
+
 
 /* stat cards row */
 .overview-cards {
@@ -115,6 +123,10 @@
     font-size: 22px;
   }
 
+  .overview-clock {
+    display: none;
+  }
+
   .overview-bottom {
     grid-template-columns: 1fr;
   }
@@ -128,12 +140,12 @@
 @media (max-width: 640px) {
   .overview-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
 }
 
-/* Small phones — 2 + 1 card layout */
+/* Small phones — 2×2 card layout */
 @media (max-width: 480px) {
   .overview-greeting h2 {
     font-size: 20px;
@@ -141,10 +153,6 @@
 
   .overview-cards {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .overview-cards > *:last-child {
-    grid-column: 1 / -1;
   }
 
   .overview-breakdown {

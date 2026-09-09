@@ -8,6 +8,8 @@ interface Project {
     distribution: {
         todo: number
         inProgress: number
+        inReview: number
+        qa: number
         done: number
     }
     ticketCount: number
@@ -44,7 +46,7 @@ export default function ProjectsTable({projects}: {projects:Project[]}) {
                             <td><span className="proj-key-badge">{p.jiraProjectKey}</span></td>
                             <td className="proj-name-cell">{p.projectName}</td>
                             <td className="proj-dist-cell">
-                                <StatusBar todo={p.distribution.todo} inProgress={p.distribution.inProgress} done={p.distribution.done} height={8} />
+                                <StatusBar todo={p.distribution.todo} inProgress={p.distribution.inProgress} inReview={p.distribution.inReview} qa={p.distribution.qa} done={p.distribution.done} height={8} />
                             </td>
                             <td className="proj-count-cell">{p.ticketCount}</td>
                             <td className="proj-time-cell">

@@ -40,7 +40,7 @@ Chronos connects to your Jira workspace via OAuth 2.0 and gives you a unified vi
 
 ### Dashboard Overview
 - Greeting with time-of-day context
-- Ticket status summary cards: **To Do**, **In Progress**, **Done**
+- Ticket status summary cards: **To Do**, **In Progress**, **In Review**, **QA**, **Done**
 - Visual status distribution bar across all projects
 - Projects table with per-project ticket distribution and weekly time logged
 - 7-day bar chart showing daily time logged with averages
@@ -281,7 +281,7 @@ CREATE TABLE tickets (
     jira_issue_id TEXT UNIQUE NOT NULL,
     jira_issue_key TEXT NOT NULL,
     ticket_title TEXT,
-    status TEXT CHECK (status IN ('TODO', 'IN_PROGRESS', 'DONE')),
+    status TEXT CHECK (status IN ('TODO', 'IN_PROGRESS', 'IN_REVIEW', 'QA', 'DONE')),
     updated_at TIMESTAMP
 );
 
@@ -452,10 +452,12 @@ When a user clicks **Sync** (or **Refresh**):
 1. **Frontend** sends `POST /projects/sync` with the JWT.
 2. **Backend** calls Jira JQL search: `assignee = currentUser()` to fetch all assigned issues.
 3. For each issue, backend fetches worklogs from `/issue/{id}/worklog`.
-4. Jira statuses are mapped to internal states:
-   - `To Do` / `Backlog` → `TODO`
-   - `In Progress` / `In Review` → `IN_PROGRESS`
-   - `Done` / `Closed` → `DONE`
+4. Jira statuses are mapped to internal states (in this order of precedence):
+   - Contains `review` → `IN_REVIEW`
+   - Contains `qa` / `test` → `QA`
+   - Contains `progress` / `block` → `IN_PROGRESS`
+   - Contains `done` / `closed` → `DONE`
+   - Anything else (e.g. `To Do`, `Backlog`) → `TODO`
 5. Data is upserted into `projects`, `tickets`, and `worklogs` tables using `ON CONFLICT` clauses.
 6. Backend returns sync stats: projects synced, tickets synced, worklogs synced, last sync timestamp.
 7. **Frontend** refetches all views to display updated data.

@@ -93,7 +93,7 @@ function Appshell() {
         </PrivateRoute>
       } >
         <Route path="/overview" element={<OverviewPage user={user} stats={stats} projects={projects} time={time} />} />
-        <Route path="/tickets" element={<TicketsPage tickets={tickets} />} />
+        <Route path="/tickets" element={<TicketsPage tickets={tickets} projects={projects} />} />
         <Route path="/timesheet" element={<TimesheetPage />} />
         <Route path="/profile" element={<ProfilePage user={user} projects={projects} />} />
         <Route path="/*" element={<Navigate to="/overview" replace />} />
